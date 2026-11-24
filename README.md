@@ -7,6 +7,8 @@
 An iOS-style home screen (launcher) app for Android, written in Kotlin
 with framework Views only — no AndroidX, no third-party libraries.
 
+[iLauncher-Extra](https://booth.pm/ja/items/9202866) (paid, ¥400): the full version with extra themes (iOS 6 / iOS 10 and more), Control Center and Notification Center is available on BOOTH. The free version stays at v0.29.2.
+
 # Screenshots
 
 <img src="https://raw.githubusercontent.com/CrossDarkrix/iLauncher/master/images/Screenshot1.jpg" width="320px" height="520px" alt="Screenshot1">
