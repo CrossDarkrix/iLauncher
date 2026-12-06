@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Weather uses the device's approximate location when granted. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Spotlight search can find contacts. (This was missing while the
          runtime request already existed, so the request auto-denied.) -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
@@ -18,6 +19,24 @@
          active media session. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- The built-in AirPlay Cast (Control Center) discovers receivers
+         over NSD/mDNS and streams from a media-projection foreground
+         service. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The Control Center / Notification Center can be pulled down
+         over other apps from a thin strip at the top edge (opt-in in
+         the Control Center settings; needs the overlay permission). -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -26,7 +45,7 @@
     </queries>
 
     <application
-        android:label="iLauncher"
+        android:label="iLauncher-Extra"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/AppTheme"
@@ -40,6 +59,7 @@
             android:clearTaskOnLaunch="true"
             android:excludeFromRecents="true"
             android:stateNotNeeded="true"
+            android:screenOrientation="portrait"
             android:resizeableActivity="true"
             android:configChanges="orientation|screenSize|keyboardHidden">
             <intent-filter>
@@ -60,6 +80,33 @@
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
+        </service>
+
+        <!-- AirPlay Cast sender: captures audio/screen and streams to
+             the receiver chosen in the Control Center cast sheet. -->
+        <service
+            android:name=".cast.CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- Control Center / Notification Center over other apps:
+             the translucent panel host launched by the strip. -->
+        <activity
+            android:name=".OverlayActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <!-- The thin top-edge strip that opens the panels over
+             other apps. -->
+        <service
+            android:name=".StripService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Top-edge strip that opens the launcher Control Center and Notification Center over other apps" />
         </service>
     </application>
 </manifest>

@@ -1,13 +1,19 @@
 <div align="center">
-	<img width="150px" height="150px" alt="iLauncher" src="https://raw.githubusercontent.com/CrossDarkrix/iLauncher/master/images/iLauncher.png">
+	<img width="150px" height="150px" alt="iLauncher-Extra" src="https://raw.githubusercontent.com/CrossDarkrix/iLauncher/master/images/iLauncher.png">
 </div>
 
-# iLauncher
+# iLauncher-Extra
 
 An iOS-style home screen (launcher) app for Android, written in Kotlin
 with framework Views only — no AndroidX, no third-party libraries.
 
-[iLauncher-Extra](https://booth.pm/ja/items/9202866) (paid, ¥400): the full version with extra themes (iOS 6 / iOS 10 and more), Control Center and Notification Center is available on BOOTH. The free version stays at v0.29.2.
+## Maintenance status
+
+This project is now in low-maintenance mode.
+Updates will be infrequent: bug fixes are best-effort and may take a
+long time, and major new features are not planned.
+The source code is provided as-is, so anyone can build and modify it
+themselves.
 
 # Screenshots
 
@@ -27,7 +33,23 @@ with framework Views only — no AndroidX, no third-party libraries.
   
 - Widget page plus home-grid widgets (system widgets and built-ins:
   digital clock, analog clock with timezone picker, calendar with
-  Japanese holidays, and a wttr.in-based weather widget)
+  Japanese holidays, and a wttr.in-based weather widget with precise
+  location and a sun/moon display that follows the real sunrise and
+  sunset)
+
+- Built-in utility widgets: system and network monitors, to-do list,
+  memo, sticky notes, calculator, photo frame, Wi-Fi details, battery,
+  volume control, and a stock-price widget (Yahoo Finance data,
+  refreshed every 15 minutes)
+
+- Control Center and Notification Center that slide in from a strip
+  at the top of the screen and work over other apps (right half of
+  the strip opens Control Center, left half opens Notification
+  Center), with flick-friendly gestures and tap-outside to close
+
+- The Control Center includes an AirPlay Cast panel: cast video +
+  audio, audio only, or video only to AirPlay receivers (several
+  receivers at once), plus a Now Playing card and volume controls
   
 - Media widget: spinning record with ripples and a live spectrum ring,
   plus visualizer effects ported from Ultra Lite Desktop Studio
